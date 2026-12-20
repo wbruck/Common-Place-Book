@@ -65,8 +65,8 @@ class PrivacyScreen extends StatelessWidget {
             icon: Icons.visibility_off_outlined,
             title: 'We never look at your data',
             body: 'We will never read, analyse, sell, or share what you write. '
-                'Your commonplace book is for your eyes only — there is no '
-                'tracking and no profiling of your entries.',
+                'Your entries are never sent to us: the app has no accounts, '
+                'no advertising, and no analytics of our own.',
           ),
           const _InfoCard(
             icon: Icons.document_scanner_outlined,
@@ -76,7 +76,17 @@ class PrivacyScreen extends StatelessWidget {
                 'is used only to read its text: it is deleted as soon as the '
                 'scan finishes and is never kept by the app or uploaded '
                 'anywhere. The recognized text is only saved if you choose to '
-                'save the entry.',
+                'save the entry.\n\n'
+                'ML Kit does send Google diagnostic and usage information, '
+                'such as device model, app version, performance metrics, and '
+                'a per-installation identifier. It does not include your '
+                'photos or text.',
+          ),
+          const _InfoCard(
+            icon: Icons.policy_outlined,
+            title: 'Full privacy policy',
+            body: 'The complete policy is published at '
+                'common-place-book.pages.dev/privacy',
           ),
           const _InfoCard(
             icon: Icons.devices_outlined,
