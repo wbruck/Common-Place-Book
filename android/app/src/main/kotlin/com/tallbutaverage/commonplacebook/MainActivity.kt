@@ -1,4 +1,4 @@
-package com.example.common_place_book
+package com.tallbutaverage.commonplacebook
 
 import android.content.Intent
 import io.flutter.embedding.android.FlutterActivity
@@ -53,6 +53,6 @@ class MainActivity : FlutterActivity() {
     }
 
     private companion object {
-        const val SHARE_CHANNEL = "com.example.common_place_book/share"
+        const val SHARE_CHANNEL = "com.tallbutaverage.commonplacebook/share"
     }
 }

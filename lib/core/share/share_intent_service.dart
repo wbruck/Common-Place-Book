@@ -13,7 +13,7 @@ import 'package:flutter/services.dart';
 /// The returned maps use the same `text` / `title` keys as the web PWA share
 /// target, so both feed [shareTargetLocation] unchanged.
 class ShareIntentService {
-  static const _channel = MethodChannel('com.example.common_place_book/share');
+  static const _channel = MethodChannel('com.tallbutaverage.commonplacebook/share');
 
   /// Uses [defaultTargetPlatform] (not dart:io Platform) so tests can override
   /// the platform; in widget tests it already defaults to Android.

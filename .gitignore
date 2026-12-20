@@ -105,3 +105,8 @@ coverage/
 # Environment files
 .env
 .env.*
+
+# Android release signing secrets: never commit
+key.properties
+*.jks
+*.keystore
