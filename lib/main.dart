@@ -1,7 +1,9 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
 import 'app/app.dart';
@@ -26,6 +28,20 @@ void main() async {
   // Apply the brand status bar style before the first frame so screens
   // without an AppBar (which would re-apply it via the theme) still get it.
   SystemChrome.setSystemUIOverlayStyle(AppTheme.systemOverlayStyle);
+
+  // Fonts ship in the google_fonts/ asset folder. Never fetch them from
+  // Google's servers: the app should make no network request of its own.
+  GoogleFonts.config.allowRuntimeFetching = false;
+  LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(
+      ['Lora'],
+      await rootBundle.loadString('google_fonts/OFL-Lora.txt'),
+    );
+    yield LicenseEntryWithLineBreaks(
+      ['Inter'],
+      await rootBundle.loadString('google_fonts/OFL-Inter.txt'),
+    );
+  });
 
   // Initialize the database
   final database = AppDatabase();

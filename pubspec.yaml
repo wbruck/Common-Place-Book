@@ -60,7 +60,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
 
-  # Assets (to be added later)
-  # assets:
-  #   - assets/images/
-  #   - assets/icons/
+  assets:
+    # Lora and Inter font files, picked up by the google_fonts package so the
+    # app never downloads fonts at runtime (see GoogleFonts.config in
+    # lib/main.dart). File names must keep the Family-Variant.ttf pattern.
+    - google_fonts/
