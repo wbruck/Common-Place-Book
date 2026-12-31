@@ -48,12 +48,15 @@
 
   <h2>Scanning text from a photo</h2>
   <p>When you import text from a photo, the text is recognized on your
-  device using Google ML Kit. The photo is used only to read its text and
+  device: with Google ML Kit on Android, and with Apple's Vision framework
+  on iPhone and iPad. The photo is used only to read its text and
   is deleted from the app's temporary storage when the scan finishes. The
   photo and the recognized text are not sent to us or uploaded by the
   app.</p>
-  <p>Google's ML Kit library sends diagnostic and usage information to
-  Google when the feature is used. According to Google's ML Kit data
+  <p>On iPhone and iPad, text recognition sends no information to Apple,
+  Google or us.</p>
+  <p>On Android, Google's ML Kit library sends diagnostic and usage
+  information to Google when the feature is used. According to Google's ML Kit data
   disclosure, this covers:</p>
   <ul>
     <li>device information (manufacturer, model, operating system version

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 /// "Your data & privacy" page reached from Settings.
@@ -7,6 +8,25 @@ import 'package:flutter/material.dart';
 /// cross-device sync is on the way and will keep the same promise.
 class PrivacyScreen extends StatelessWidget {
   const PrivacyScreen({super.key});
+
+  /// Scan Text uses Apple's Vision framework on iOS and Google ML Kit on
+  /// Android; only ML Kit reports diagnostics to its vendor.
+  static String _scanTextBody(TargetPlatform platform) {
+    final onIos = platform == TargetPlatform.iOS;
+    final engine = onIos ? "Apple's Vision framework" : 'Google ML Kit';
+    final body = 'When you import a quote from a photo, text recognition runs '
+        'entirely on this device using $engine. A scanned photo '
+        'is used only to read its text: it is deleted as soon as the '
+        'scan finishes and is never kept by the app or uploaded '
+        'anywhere. The recognized text is only saved if you choose to '
+        'save the entry.';
+    if (onIos) return body;
+    return '$body\n\n'
+        'ML Kit does send Google diagnostic and usage information, '
+        'such as device model, app version, performance metrics, and '
+        'a per-installation identifier. It does not include your '
+        'photos or text.';
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,19 +88,10 @@ class PrivacyScreen extends StatelessWidget {
                 'Your entries are never sent to us: the app has no accounts, '
                 'no advertising, and no analytics of our own.',
           ),
-          const _InfoCard(
+          _InfoCard(
             icon: Icons.document_scanner_outlined,
             title: 'Scan Text stays on your device',
-            body: 'When you import a quote from a photo, text recognition runs '
-                'entirely on this device using Google ML Kit. A scanned photo '
-                'is used only to read its text: it is deleted as soon as the '
-                'scan finishes and is never kept by the app or uploaded '
-                'anywhere. The recognized text is only saved if you choose to '
-                'save the entry.\n\n'
-                'ML Kit does send Google diagnostic and usage information, '
-                'such as device model, app version, performance metrics, and '
-                'a per-installation identifier. It does not include your '
-                'photos or text.',
+            body: _scanTextBody(defaultTargetPlatform),
           ),
           const _InfoCard(
             icon: Icons.policy_outlined,

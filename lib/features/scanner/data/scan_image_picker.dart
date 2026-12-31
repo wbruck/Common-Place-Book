@@ -7,16 +7,15 @@ import '../domain/scan_source.dart';
 /// Opens the platform camera or gallery picker for a scan and returns the
 /// captured image, or null when the user backs out.
 ///
-/// The image is downscaled on capture: ML Kit recognizes book-page text
-/// reliably at this size, and smaller inputs keep recognition fast and avoid
+/// The image is downscaled on capture: ML Kit and Vision recognize book-page
+/// text reliably at this size, and smaller inputs keep recognition fast and avoid
 /// decoding a full-resolution photo into memory. EXIF metadata is not
 /// requested — the photo is only OCR input, and the temporary file the picker
 /// writes is deleted once recognition is done (see `deleteScanImage`).
 Future<XFile?> pickScanImage(ScanSource source) {
   return ImagePicker().pickImage(
-    source: source == ScanSource.camera
-        ? ImageSource.camera
-        : ImageSource.gallery,
+    source:
+        source == ScanSource.camera ? ImageSource.camera : ImageSource.gallery,
     maxWidth: 2560,
     maxHeight: 2560,
     imageQuality: 90,
