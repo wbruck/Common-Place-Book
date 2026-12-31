@@ -47,8 +47,8 @@ const int _maxAttributionLength = 80;
 
 /// Cleans raw OCR text from a book page into natural paragraphs.
 ///
-/// ML Kit emits a hard newline after every visual line, so quotes arrive
-/// artificially wrapped. The heuristics, applied in order:
+/// ML Kit and Vision emit a hard newline after every visual line, so quotes
+/// arrive artificially wrapped. The heuristics, applied in order:
 ///
 /// a. Normalize line endings and ligatures; collapse intra-line whitespace.
 /// b. Extract a trailing attribution line ("— Author") as [CleanedScanText.suggestedSource].

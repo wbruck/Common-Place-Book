@@ -7,10 +7,10 @@ TextRecognitionService createTextRecognitionService() =>
     const UnsupportedTextRecognitionService();
 
 /// Whether scan entry points should be shown at all: never on platforms
-/// without `dart:io` — ML Kit cannot run there.
+/// without `dart:io` — there is no host recognizer there.
 bool get isScanSupported => false;
 
-/// No-op implementation for platforms where ML Kit is unavailable.
+/// No-op implementation for platforms without a host recognizer.
 class UnsupportedTextRecognitionService implements TextRecognitionService {
   /// Const so the factory can hand out a shared instance.
   const UnsupportedTextRecognitionService();

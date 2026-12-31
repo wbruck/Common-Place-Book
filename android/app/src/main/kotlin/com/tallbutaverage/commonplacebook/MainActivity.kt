@@ -1,9 +1,14 @@
 package com.tallbutaverage.commonplacebook
 
 import android.content.Intent
+import android.net.Uri
+import com.google.mlkit.vision.common.InputImage
+import com.google.mlkit.vision.text.TextRecognition
+import com.google.mlkit.vision.text.latin.TextRecognizerOptions
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
+import java.io.File
 
 class MainActivity : FlutterActivity() {
     private var shareChannel: MethodChannel? = null
@@ -23,6 +28,39 @@ class MainActivity : FlutterActivity() {
                 }
             }
         }
+        MethodChannel(
+            flutterEngine.dartExecutor.binaryMessenger,
+            TEXT_RECOGNITION_CHANNEL,
+        ).setMethodCallHandler { call, result ->
+            when (call.method) {
+                "recognizeText" -> recognizeText(call.argument<String>("path"), result)
+                else -> result.notImplemented()
+            }
+        }
+    }
+
+    /**
+     * Scan Text on Android: recognizes Latin-script text in an image file
+     * with Google ML Kit's bundled model. Replies with the recognized text
+     * (empty when none was found). Dart side: NativeTextRecognitionService.
+     */
+    private fun recognizeText(path: String?, result: MethodChannel.Result) {
+        if (path == null) {
+            result.error("bad_args", "Missing image path", null)
+            return
+        }
+        val image = try {
+            // fromFilePath applies the file's EXIF orientation.
+            InputImage.fromFilePath(this, Uri.fromFile(File(path)))
+        } catch (e: Exception) {
+            result.error("recognition_failed", e.message, null)
+            return
+        }
+        val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+        recognizer.process(image)
+            .addOnSuccessListener { result.success(it.text) }
+            .addOnFailureListener { result.error("recognition_failed", it.message, null) }
+            .addOnCompleteListener { recognizer.close() }
     }
 
     // Share delivered while the app is already running (launchMode singleTop).
@@ -54,5 +92,7 @@ class MainActivity : FlutterActivity() {
 
     private companion object {
         const val SHARE_CHANNEL = "com.tallbutaverage.commonplacebook/share"
+        const val TEXT_RECOGNITION_CHANNEL =
+            "com.tallbutaverage.commonplacebook/text_recognition"
     }
 }
